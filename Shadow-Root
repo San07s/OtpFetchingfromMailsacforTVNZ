@@ -1,0 +1,28 @@
+        // Clicking that My List Button
+        WebElement shadowHost = wait.until(
+                ExpectedConditions.presenceOfElementLocated(
+                        By.cssSelector("qp-hero-carousel"))
+        );
+
+        SearchContext shadowRoot = shadowHost.getShadowRoot();
+
+        WebElement activeMyListButton = shadowRoot.findElement(
+                By.cssSelector(
+                        "button[aria-label='My List'][tabindex='0']")
+        );
+
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+
+        js.executeScript(
+                "arguments[0].scrollIntoView({block:'center'});",
+                activeMyListButton);
+
+        Thread.sleep(2000);
+
+        js.executeScript(
+                "arguments[0].click();",
+                activeMyListButton);
+
+        System.out.println("Clicked Active My List Button");
+
+        Thread.sleep(5000);
