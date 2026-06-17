@@ -1,0 +1,116 @@
+Shadow DOM - Short Definition
+
+Shadow DOM is a hidden DOM tree attached to a web component.
+
+Normal Selenium locators cannot directly access elements inside a Shadow DOM.
+
+You must first access the Shadow Host and then enter its Shadow Root.
+
+When To Use Shadow Root?
+
+Use Shadow Root when:
+
+✅ Element is inside a Web Component
+
+Examples:
+
+<qp-hero-carousel>
+   #shadow-root (open)
+      <button aria-label="My List">
+<custom-player>
+   #shadow-root (open)
+      <button>Play</button>
+<my-app>
+   #shadow-root (open)
+      <input>
+How To Identify Shadow DOM?
+
+Open DevTools (F12)
+
+If you see:
+
+<qp-hero-carousel>
+   #shadow-root (open)
+
+then Shadow DOM is present.
+
+Shadow DOM Structure
+<qp-hero-carousel>   <-- Shadow Host
+    #shadow-root
+        <button>My List</button>
+Terms
+Term	Meaning
+Shadow Host	Parent component (qp-hero-carousel)
+Shadow Root	Hidden DOM inside component
+Shadow Element	Actual element inside shadow root
+Example Code
+Step 1 - Find Shadow Host
+WebElement shadowHost =
+        driver.findElement(
+                By.cssSelector("qp-hero-carousel"));
+Step 2 - Get Shadow Root
+SearchContext shadowRoot =
+        shadowHost.getShadowRoot();
+Step 3 - Find Element Inside Shadow Root
+WebElement myListButton =
+        shadowRoot.findElement(
+                By.cssSelector(
+                        "button[aria-label='My List']"));
+Step 4 - Click
+myListButton.click();
+Full Example
+WebElement shadowHost =
+        driver.findElement(
+                By.cssSelector("qp-hero-carousel"));
+
+SearchContext shadowRoot =
+        shadowHost.getShadowRoot();
+
+WebElement myListButton =
+        shadowRoot.findElement(
+                By.cssSelector(
+                        "button[aria-label='My List'][tabindex='0']"));
+
+myListButton.click();
+Why We Used tabindex='0' in TVNZ?
+
+You found:
+
+<button aria-label="My List" tabindex="-1">
+
+and
+
+<button aria-label="My List" tabindex="0">
+Meaning
+tabindex="-1"
+
+❌ Hidden / inactive carousel card
+
+tabindex="0"
+
+✅ Current visible carousel card
+
+Therefore we used:
+
+button[aria-label='My List'][tabindex='0']
+
+to click only the visible My List button.
+
+Selenium Shadow DOM Formula
+
+Memorize this:
+
+WebElement shadowHost =
+        driver.findElement(By.cssSelector("HOST"));
+
+SearchContext shadowRoot =
+        shadowHost.getShadowRoot();
+
+WebElement element =
+        shadowRoot.findElement(By.cssSelector("ELEMENT"));
+
+element.click();
+
+This is the standard pattern you'll use whenever you see:
+
+#shadow-root (open)
